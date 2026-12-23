@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#142744;font:15px system-ui,sans-serif}
+main,nav{max-width:1140px;margin:auto;padding:0 5%}
+header{background:#10213a;color:white}
+nav,.linha,strong{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{height:72px}strong{font-size:20px}a{color:#9ef4e1;text-underline-offset:4px}
+main{padding-top:36px;padding-bottom:60px}
+h1,h2{margin:0;letter-spacing:-.6px;overflow-wrap:anywhere}h1{font-size:30px}
+button,input,select{font:inherit;border-radius:9px;padding:11px 14px;border:1px solid #d3dce7;background:white;color:inherit}
+button{cursor:pointer;background:#087967;color:white;font-weight:600;border-color:transparent}
+button:hover{filter:brightness(.92)}button:disabled{opacity:.5}.leve{background:#eff4fa;color:#214c82;padding:7px 12px}
+#totais{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+article,.painel,dialog{border:1px solid #dde4ee;background:white;border-radius:15px;overflow:hidden}
+article{padding:20px;color:#526480}
+b{display:block;font-size:30px;color:#182a44;margin-top:8px}
+article:nth-child(2) b{color:#087967}article:nth-child(3) b{color:#2558ad}article:nth-child(4) b{color:#99540c}
+.filtros{padding:20px}#busca{width:min(100%,385px)}
+.rolagem{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+td,th{padding:16px;border-top:1px solid #e6ecf3}th{font-size:13px;color:#526480;background:#f8fafe}
+td:first-child{font:600 14px monospace}small{display:block;color:#546885;margin-top:4px}
+em{font:600 13px system-ui;border-radius:20px;background:#dcf7ee;color:#006753;padding:5px 10px}
+.EM_USO{background:#e7f0ff;color:#214c99}.MANUTENCAO{background:#fff0d3;color:#865000}
+#vazio{text-align:center;padding:50px 20px;color:#536781}#aviso:empty,#erro:empty{display:none}
+dialog{width:min(94%,480px);padding:26px;color:inherit;overflow:auto}dialog::backdrop{background:#0c223b80}
+label{display:block;margin-bottom:16px;font-weight:600}label input,label select{margin-top:6px;display:block;width:100%;font-weight:400}
+#historico p,#info{color:#496281;overflow-wrap:anywhere}#historico p{border-top:1px solid #dee7ef;padding-top:12px}
+#erro,#aviso{color:#a32e1e;margin:15px}
+@media(max-width:680px){#totais{grid-template-columns:repeat(2,1fr)}article{padding:14px}nav{font-size:13px}strong{font-size:17px}main{padding-top:22px}}

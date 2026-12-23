@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventário de TI</title>
+<link rel="stylesheet" href="estilo.css">
+<header><nav><strong><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#68ebc8" stroke-width="2"><path d="M2 7 13 1 24 7V19L13 25 2 19Z M2 7 13 13 24 7 M13 13V25 M7 4 18 10"/></svg>Inventário de TI</strong><a href="/api/equipamentos">Consultar API ↗</a></nav></header>
+<main>
+<div class="linha"><h1>Equipamentos</h1><button id="novo">＋ Cadastrar equipamento</button></div>
+<section id="totais" aria-label="Resumo"></section>
+<div class="painel">
+<div class="linha filtros">
+<input id="busca" aria-label="Busca" type="search" placeholder="Buscar patrimônio, nome ou responsável">
+<select id="filtro" aria-label="Filtrar por situação"><option value="">Todas as situações</option></select>
+</div>
+<p id="aviso" role="status"></p>
+<div class="rolagem"><table><thead><tr><th>Patrimônio</th><th>Equipamento</th><th>Situação</th><th>Responsável</th><th>Detalhes</th></tr></thead><tbody></tbody></table></div>
+<div id="vazio" hidden></div>
+</div>
+</main>
+<dialog id="janela">
+<div class="linha"><h2></h2><button class="leve" id="fechar" aria-label="Fechar">✕</button></div>
+<p id="info"></p>
+<form id="cadastro">
+<label>Patrimônio<input name="patrimonio" required pattern="[A-Za-z0-9\-]{1,24}" placeholder="TI-001" maxlength="24"></label>
+<label>Equipamento<input name="nome" required maxlength="100" placeholder="ThinkPad T14"></label>
+<label>Categoria<input name="categoria" required maxlength="50" placeholder="Notebook"></label>
+<button>Salvar equipamento</button>
+</form>
+<form id="movimento">
+<label>Movimentação<select name="acao" id="acao"></select></label>
+<label><span id="rotulo"></span><input name="detalhe" required maxlength="80"></label>
+<button>Confirmar movimentação</button>
+</form>
+<p id="erro" role="alert"></p>
+<div id="historico"></div>
+</dialog>
+<script src="app.js"></script>
+</html>
