@@ -1,0 +1,49 @@
+name: inventario-ti
+x-mysql: &mysql
+  image: mysql:8.4
+  environment:
+    MYSQL_DATABASE: inventario
+    MYSQL_USER: inventario
+    MYSQL_PASSWORD: ${DB_PASSWORD:?}
+    MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+  healthcheck:
+    test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+    interval: 4s
+    retries: 30
+x-java: &java
+  image: maven:3.9-eclipse-temurin-21
+  working_dir: /build
+  volumes:
+    - ./src:/build/src:ro
+    - ./pom.xml:/build/pom.xml:ro
+    - cache:/root/.m2
+services:
+  db:
+    <<: *mysql
+    volumes: [dados:/var/lib/mysql]
+  app:
+    <<: *java
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD:?}
+    command: mvn -B -ntp spring-boot:run
+    ports: ["127.0.0.1:5091:8080"]
+    depends_on:
+      db: {condition: service_healthy}
+  db-test:
+    <<: *mysql
+    profiles: [test]
+    tmpfs: [/var/lib/mysql]
+  testes:
+    <<: *java
+    profiles: [test]
+    environment:
+      DB_HOST: db-test
+      DB_PASSWORD: ${DB_PASSWORD:?}
+    command: mvn -B -ntp test
+    depends_on:
+      db-test: {condition: service_healthy}
+volumes:
+  dados:
+  cache:
+    name: inventario_maven
